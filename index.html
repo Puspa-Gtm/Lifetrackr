@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifetrackr - Track Your Daily Performance</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">⚡</span> Lifetrackr
+        </div>
+        <ul class="nav-links">
+            <li><a href="#dashboard" class="active">Dashboard</a></li>
+            <li><a href="#tracking">Track</a></li>
+            <li><a href="#progress">Progress</a></li>
+            <li><a href="#goals">Goals</a></li>
+        </ul>
+        <div class="user-profile">
+            <span class="user-name">User</span>
+            <div class="user-avatar">U</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Track Your <span class="highlight">Daily Performance</span></h1>
+            <p>Monitor your fitness, productivity, mood, and more to see your progress over time</p>
+            <a href="#tracking" class="cta-button">Start Tracking</a>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard">
+        <div class="section-header">
+            <h2>Today's Overview</h2>
+            <p class="date-display" id="currentDate"></p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">💪</div>
+                <div class="stat-info">
+                    <h3>Fitness</h3>
+                    <p class="stat-value" id="fitnessScore">--</p>
+                    <span class="stat-label">Today's Score</span>
+                </div>
+                <div class="stat-progress">
+                    <div class="progress-bar" id="fitnessProgress"></div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <h3>Productivity</h3>
+                    <p class="stat-value" id="productivityScore">--</p>
+                    <span class="stat-label">Today's Score</span>
+                </div>
+                <div class="stat-progress">
+                    <div class="progress-bar" id="productivityProgress"></div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">😊</div>
+                <div class="stat-info">
+                    <h3>Mood</h3>
+                    <p class="stat-value" id="moodScore">--</p>
+                    <span class="stat-label">Today's Score</span>
+                </div>
+                <div class="stat-progress">
+                    <div class="progress-bar" id="moodProgress"></div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">😴</div>
+                <div class="stat-info">
+                    <h3>Sleep</h3>
+                    <p class="stat-value" id="sleepScore">--</p>
+                    <span class="stat-label">Hours Last Night</span>
+                </div>
+                <div class="stat-progress">
+                    <div class="progress-bar" id="sleepProgress"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-container">
+            <div class="chart-card">
+                <h3>Weekly Performance</h3>
+                <canvas id="weeklyChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Category Breakdown</h3>
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracking Section -->
+    <section id="tracking" class="tracking-section">
+        <div class="section-header">
+            <h2>Track Your Metrics</h2>
+            <p>Log your daily activities and performance</p>
+        </div>
+        
+        <form id="trackingForm" class="tracking-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fitness">Fitness Level (1-10)</label>
+                    <input type="range" id="fitness" min="1" max="10" value="5" class="slider">
+                    <span class="slider-value" id="fitnessValue">5</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productivity">Productivity (1-10)</label>
+                    <input type="range" id="productivity" min="1" max="10" value="5" class="slider">
+                    <span class="slider-value" id="productivityValue">5</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="mood">Mood (1-10)</label>
+                    <input type="range" id="mood" min="1" max="10" value="5" class="slider">
+                    <span class="slider-value" id="moodValue">5</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sleep">Sleep Hours</label>
+                    <input type="number" id="sleep" min="0" max="24" step="0.5" value="7" class="number-input">
+                </div>
+                
+                <div class="form-group">
+                    <label for="water">Water Intake (glasses)</label>
+                    <input type="number" id="water" min="0" max="20" value="8" class="number-input">
+                </div>
+                
+                <div class="form-group">
+                    <label for="steps">Steps Walked</label>
+                    <input type="number" id="steps" min="0" max="50000" value="5000" class="number-input">
+                </div>
+                
+                <div class="form-group">
+                    <label for="exercise">Exercise (minutes)</label>
+                    <input type="number" id="exercise" min="0" max="300" value="30" class="number-input">
+                </div>
+                
+                <div class="form-group">
+                    <label for="study">Study/Work (hours)</label>
+                    <input type="number" id="study" min="0" max="16" step="0.5" value="4" class="number-input">
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn">Save Today's Progress</button>
+        </form>
+    </section>
+
+    <!-- Progress Section -->
+    <section id="progress" class="progress-section">
+        <div class="section-header">
+            <h2>Your Progress</h2>
+            <p>Visualize your performance over time</p>
+        </div>
+        
+        <div class="progress-charts">
+            <div class="chart-card full-width">
+                <h3>Performance Trends</h3>
+                <canvas id="trendChart"></canvas>
+            </div>
+        </div>
+        
+        <div class="python-graph-section">
+            <h3>Generated Performance Graph</h3>
+            <p>Python-generated detailed analysis</p>
+            <button id="generateGraph" class="graph-btn">Generate Graph with Python</button>
+            <div id="graphOutput" class="graph-output">
+                <img id="pythonGraph" src="" alt="Performance Graph" style="display:none;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Goals Section -->
+    <section id="goals" class="goals-section">
+        <div class="section-header">
+            <h2>Your Goals</h2>
+            <p>Set and track your personal goals</p>
+        </div>
+        
+        <div class="goals-grid">
+            <div class="goal-card">
+                <div class="goal-header">
+                    <h4>Daily Steps</h4>
+                    <span class="goal-target">Target: 10,000</span>
+                </div>
+                <div class="goal-progress">
+                    <div class="circular-progress" id="stepsGoal">
+                        <span class="progress-text">0%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="goal-card">
+                <div class="goal-header">
+                    <h4>Sleep Duration</h4>
+                    <span class="goal-target">Target: 8 hours</span>
+                </div>
+                <div class="goal-progress">
+                    <div class="circular-progress" id="sleepGoal">
+                        <span class="progress-text">0%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="goal-card">
+                <div class="goal-header">
+                    <h4>Water Intake</h4>
+                    <span class="goal-target">Target: 10 glasses</span>
+                </div>
+                <div class="goal-progress">
+                    <div class="circular-progress" id="waterGoal">
+                        <span class="progress-text">0%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="goal-card">
+                <div class="goal-header">
+                    <h4>Exercise</h4>
+                    <span class="goal-target">Target: 60 min</span>
+                </div>
+                <div class="goal-progress">
+                    <div class="circular-progress" id="exerciseGoal">
+                        <span class="progress-text">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="logo-icon">⚡</span> Lifetrackr
+            </div>
+            <p>Track your daily life performance and see your progress</p>
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Privacy</a>
+                <a href="#">Contact</a>
+            </div>
+            <p class="copyright">© 2024 Lifetrackr. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
